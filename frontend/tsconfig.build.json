@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/api",
+    "src/app",
+    "src/client",
+    "src/features",
+    "src/layouts",
+    "src/pages",
+    "src/styles",
+    "src/main.tsx",
+    "src/utils.ts",
+    "src/vite-env.d.ts"
+  ],
+  "exclude": ["tests/**/*.ts"]
+}

@@ -1,0 +1,59 @@
+# CI reuses the same canonical check scripts referenced by .trellis/spec,
+# so the verification matrix and CI cannot drift apart:
+#   - scripts/check-generated-sync.sh
+#   - scripts/check-backend.sh
+#   - scripts/check-frontend.sh
+
+stages:
+  - check
+  - test
+
+generated-sync:
+  stage: check
+  image: alpine:3.21
+  variables:
+    GIT_DEPTH: "0"
+  before_script:
+    - apk add --no-cache bash git
+  script:
+    - |
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
+        RANGE="$CI_MERGE_REQUEST_DIFF_BASE_SHA...HEAD"
+      else
+        RANGE="HEAD~1...HEAD"
+      fi
+    - bash scripts/check-generated-sync.sh "$RANGE"
+
+backend-lint:
+  stage: check
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+  script:
+    - bash scripts/check-backend.sh --lint-only
+
+frontend-checks:
+  stage: check
+  image: oven/bun:1.3.12
+  variables:
+    BUN_RUN: bun
+  script:
+    - bun install --frozen-lockfile
+    - bash scripts/check-frontend.sh
+
+# Playwright E2E (scripts/check-frontend.sh --e2e) needs the full stack running;
+# run it locally or via `bash scripts/test.sh` until a compose-based CI job exists.
+backend-tests:
+  stage: test
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+  services:
+    - postgres:18
+  variables:
+    PROJECT_NAME: Tendata CI
+    POSTGRES_SERVER: postgres
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: app-ci-password
+    POSTGRES_DB: app
+    FIRST_SUPERUSER: admin@example.com
+    FIRST_SUPERUSER_PASSWORD: app-ci-password
+  script:
+    - cd backend && uv run bash scripts/prestart.sh && cd ..
+    - bash scripts/check-backend.sh

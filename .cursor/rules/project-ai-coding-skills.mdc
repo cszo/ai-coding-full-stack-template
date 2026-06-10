@@ -1,0 +1,42 @@
+---
+description: Route Cursor AI Coding tasks to the project-local open-source skills.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Project AI Coding Skills
+
+Use skills only for project-specific rules, not generic reasoning.
+
+`.trellis/spec` is the single source of truth for project rules; this rule file is a derived routing summary. When they disagree, the spec wins.
+
+## Daily Workflow
+
+- Use `project-before-dev` before non-trivial code edits.
+- Use `project-backend` for FastAPI, SQLModel, auth, permissions, CRUD, and backend tests.
+- Use `project-frontend` for React Router, SWR, Ant Design, pages, layouts, and Playwright tests.
+- Use `project-database` for SQLModel table changes and Alembic migrations.
+- Use `project-openapi` when backend API changes must update `frontend/src/client`.
+- Use `project-check` before handoff.
+- Use `project-commit` only when the user asks to commit.
+- Use `create-ai-coding-full-stack-project` only when bootstrapping a new project from the template.
+
+## Spec Routing
+
+- Start from `.trellis/spec/index.md`.
+- Backend changes read `.trellis/spec/backend.md`.
+- Frontend changes read `.trellis/spec/frontend.md`.
+- API contract, Docker, scripts, and cross-layer changes read `.trellis/spec/fullstack.md`.
+
+## Guardrails
+
+Full list: `.trellis/spec/index.md` (Non-Negotiable Rules). Critical few:
+
+- Do not hand-edit `frontend/src/client`.
+- Do not skip Alembic migrations for database schema changes.
+- Do not introduce another router, request cache, or UI component system.
+- Keep changes scoped to the user request.
+- Preserve uncommitted user work.
+
+The first two are also enforced by `scripts/check-generated-sync.sh` in pre-commit and CI.

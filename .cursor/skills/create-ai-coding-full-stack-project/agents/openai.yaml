@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create AI Coding Full Stack Project"
+  short_description: "快速创建 AI Coding 全栈项目"
+  default_prompt: "Use $create-ai-coding-full-stack-project to create a Docker-ready FastAPI + React full-stack project for local development."
