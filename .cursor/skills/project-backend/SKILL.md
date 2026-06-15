@@ -13,7 +13,7 @@ Project rules live in `.trellis/spec` (single source of truth). This skill only 
 
 - `.trellis/spec/index.md`
 - `.trellis/spec/backend.md`
-- `PROJECT_ARCHITECTURE.md`
+- `doc/PROJECT_ARCHITECTURE.md`
 
 ## When It Implies Other Skills
 

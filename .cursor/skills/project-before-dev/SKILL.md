@@ -15,7 +15,7 @@ Use this skill before non-trivial source-code edits.
   - `.trellis/spec/frontend.md`
   - `.trellis/spec/fullstack.md`
 - `README.md`
-- `PROJECT_ARCHITECTURE.md`
+- `doc/PROJECT_ARCHITECTURE.md`
 
 ## Do
 

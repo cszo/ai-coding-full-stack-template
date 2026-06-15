@@ -17,7 +17,7 @@
 - **后端**：FastAPI、SQLModel / SQLAlchemy、PostgreSQL、Alembic、Pydantic Settings、JWT、Pytest、Ruff、Mypy。
 - **前端**：React、Vite、TypeScript、React Router、SWR、Ant Design、Playwright。
 - **工程化**：Docker Compose、Traefik、Mailcatcher、Adminer、Bun workspace、uv workspace、OpenAPI 自动生成前端 client。
-- **AI Coding 资产**：`.trellis/spec`、`.cursor/skills`、`.cursor/rules`、`AI_CODING.md`、规范化检查脚本、pre-commit、GitLab CI。
+- **AI Coding 资产**：`.trellis/spec`、`.cursor/skills`、`.cursor/rules`、`doc/AI_CODING.md`、规范化检查脚本、pre-commit、GitLab CI。
 
 传统 AI Coding 的问题是：很多关键知识仍然停留在个人经验和临时 Prompt 里。例如：
 
@@ -58,7 +58,7 @@ scripts + CI         -> 机械检查闭环
 - `.trellis/spec/frontend.md`
 - `.trellis/spec/fullstack.md`
 
-其中 `index.md` 明确规定：`.cursor/rules`、`.cursor/skills`、`AI_CODING.md` 都只是派生摘要或路由层；当规则不一致时，以 `.trellis/spec` 为准。
+其中 `index.md` 明确规定：`.cursor/rules`、`.cursor/skills`、`doc/AI_CODING.md` 都只是派生摘要或路由层；当规则不一致时，以 `.trellis/spec` 为准。
 
 当前不可协商规则包括：
 
@@ -96,7 +96,7 @@ scripts + CI         -> 机械检查闭环
 例如 `project-backend` 不泛泛讲后端开发，而是明确：
 
 - 涉及 `backend/app/`**、`backend/tests/**` 或后端 API 行为时使用。
-- 先读 `.trellis/spec/index.md`、`.trellis/spec/backend.md`、`PROJECT_ARCHITECTURE.md`。
+- 先读 `.trellis/spec/index.md`、`.trellis/spec/backend.md`、`doc/PROJECT_ARCHITECTURE.md`。
 - 数据库表变化联动 `project-database`。
 - API contract 变化联动 `project-openapi`。
 - 检查入口是 `bash scripts/check-backend.sh` 或 `bash scripts/check-backend.sh --lint-only`。
@@ -156,7 +156,7 @@ Prompt 只能提醒模型，不能保证模型每次都遵守规则。因此，�
 
 - 读取 `.trellis/spec/index.md`。
 - 根据任务读取 backend、frontend、fullstack 等相关 spec。
-- 阅读 `README.md` 和 `PROJECT_ARCHITECTURE.md`。
+- 阅读 `README.md` 和 `doc/PROJECT_ARCHITECTURE.md`。
 - 检查 `git status --short`。
 - 识别无关 dirty files，避免误改或误提交。
 - 判断是否涉及 migration、OpenAPI client generation、Playwright 或视觉检查。
@@ -368,7 +368,7 @@ AI 的输出不再完全依赖模型默认习惯，而是被项目结构约束�
 
 ### 8.5 让规范可以持续演进
 
-当团队发现新的稳定规则，可以先更新 `.trellis/spec`，再同步 Skill、`AI_CODING.md` 和相关文档。这样 AI Coding 工作流不是一次性 Prompt，而是可维护的工程资产。
+当团队发现新的稳定规则，可以先更新 `.trellis/spec`，再同步 Skill、`doc/AI_CODING.md` 和相关文档。这样 AI Coding 工作流不是一次性 Prompt，而是可维护的工程资产。
 
 ---
 
@@ -436,7 +436,7 @@ AI 的输出不再完全依赖模型默认习惯，而是被项目结构约束�
 - 通过 API docs 理解接口能力。
 - 通过 Mailcatcher 验证邮件流程。
 - 通过 Adminer 查看数据变化。
-- 使用 AI 生成验收用例时，让 AI 先读取 `.trellis/spec` 和 `PROJECT_ARCHITECTURE.md`，避免脱离项目实际。
+- 使用 AI 生成验收用例时，让 AI 先读取 `.trellis/spec` 和 `doc/PROJECT_ARCHITECTURE.md`，避免脱离项目实际。
 
 ---
 
@@ -487,7 +487,7 @@ AI 的输出不再完全依赖模型默认习惯，而是被项目结构约束�
 
 1. 只有稳定规则进入 `.trellis/spec`。
 2. spec 更新必须说明为什么这是团队规则。
-3. spec 更新时同步 Skill、`AI_CODING.md` 或 README。
+3. spec 更新时同步 Skill、`doc/AI_CODING.md` 或 README。
 4. 如果规则可以机械检查，优先加脚本或 CI。
 
 ---
@@ -504,7 +504,7 @@ AI 的输出不再完全依赖模型默认习惯，而是被项目结构约束�
 - `.trellis/workflow.md` 描述日常流程。
 - `.cursor/skills` 把任务路由到正确上下文和命令。
 - `.cursor/rules` 让 Cursor 自动识别这些 Skill。
-- `AI_CODING.md` 给团队成员一个简明入口。
+- `doc/AI_CODING.md` 给团队成员一个简明入口。
 - `scripts/*` 把关键规则变成可执行检查。
 - pre-commit 和 GitLab CI 把检查接入协作流程。
 

@@ -4,7 +4,7 @@ Keep this spec library small. It exists for project-specific rules that models a
 
 ## Source of Truth
 
-`.trellis/spec` is the single source of truth for project rules. `.cursor/rules/*.mdc`, `.cursor/skills/*`, and `AI_CODING.md` are derived summaries and routing layers: when a rule changes here, those files must be synced in the same change. When they disagree, this spec wins.
+`.trellis/spec` is the single source of truth for project rules. `.cursor/rules/*.mdc`, `.cursor/skills/*`, and `doc/AI_CODING.md` are derived summaries and routing layers: when a rule changes here, those files must be synced in the same change. When they disagree, this spec wins.
 
 ## Read By Change Surface
 

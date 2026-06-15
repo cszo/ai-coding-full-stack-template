@@ -148,10 +148,9 @@ cd backend && uv sync && uv run pre-commit install
 ├── frontend/                # React 管理台（见 frontend/README.md）
 ├── scripts/                 # 检查、测试、生成 client 等根级脚本
 ├── .trellis/spec/           # 项目约定唯一事实来源（AI / 人工开发均以此为准）
+├── doc/                     # 架构说明、AI Coding 工作流等文档
 ├── compose.yml              # 基础 Docker Compose
-├── compose.override.yml     # 本地开发覆盖
-├── AI_CODING.md             # Cursor / Codex 工作流摘要
-└── PROJECT_ARCHITECTURE.md  # 架构与数据流说明
+└── compose.override.yml     # 本地开发覆盖
 ```
 
 前端关键路径：`src/pages`（页面）、`src/features/<domain>/hooks.ts`（SWR）、`src/client`（生成代码，不手改）、`src/app/App.tsx`（路由）。
@@ -166,7 +165,7 @@ cd backend && uv sync && uv run pre-commit install
 2. **加前端页面**：页面放 `src/pages`，数据封装到 `src/features/<domain>/hooks.ts`，路由与侧栏分别改 `App.tsx`、`AppLayout.tsx`；UI 用 Ant Design，请求用 SWR + 生成 client。
 3. **不要手改** `frontend/src/client`；**不要提交**密钥或环境专属配置。
 
-使用 Cursor 时，可先附上 [AI_CODING.md](AI_CODING.md) 中的 Minimal Prompt，或让 Agent 读取 `.trellis/spec` 与对应 skill（`project-backend`、`project-frontend` 等）。
+使用 Cursor 时，可先附上 [doc/AI_CODING.md](doc/AI_CODING.md) 中的 Minimal Prompt，或让 Agent 读取 `.trellis/spec` 与对应 skill（`project-backend`、`project-frontend` 等）。
 
 ## 内置能力
 
@@ -180,8 +179,9 @@ cd backend && uv sync && uv run pre-commit install
 
 | 文档                                                                   | 说明                 |
 | -------------------------------------------------------------------- | ------------------ |
-| [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md)                   | 架构、拓扑、数据流          |
-| [AI_CODING.md](AI_CODING.md)                                         | AI Coding 工作流与检查命令 |
+| [doc/README.md](doc/README.md)                                       | 项目文档索引             |
+| [doc/PROJECT_ARCHITECTURE.md](doc/PROJECT_ARCHITECTURE.md)           | 架构、拓扑、数据流          |
+| [doc/AI_CODING.md](doc/AI_CODING.md)                                 | AI Coding 工作流与检查命令 |
 | [.trellis/spec/index.md](.trellis/spec/index.md)                     | 项目约定索引（事实来源）       |
 | [frontend/FRONTEND_CONVENTIONS.md](frontend/FRONTEND_CONVENTIONS.md) | 前端详细约定             |
 | [backend/README.md](backend/README.md)                               | 后端本地开发与命令          |

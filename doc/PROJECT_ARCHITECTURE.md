@@ -54,7 +54,7 @@ flowchart LR
 ├── uv.lock                  # Python 依赖锁文件
 ├── package.json             # 根级 Bun workspace 脚本
 ├── bun.lock                 # 前端依赖锁文件
-├── PROJECT_ARCHITECTURE.md  # 完整架构说明
+├── doc/                     # 架构说明、AI Coding 工作流等文档
 └── README.md                # 模板总览
 ```
 
